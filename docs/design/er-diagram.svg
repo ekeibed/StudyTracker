@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1d2433">Figure 3.2 - StudyTracker data model (MySQL tables)</text>
+<rect x="30" y="160" width="230" height="136" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<rect x="30" y="160" width="230" height="28" rx="8" fill="#1d2433"/>
+<rect x="30" y="180" width="230" height="8" fill="#1d2433"/>
+<text x="145.0" y="179" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">users</text>
+<text x="40" y="206" font-size="12.5" fill="#1d2433">id  BIGINT  PK</text>
+<text x="40" y="224" font-size="12.5" fill="#1d2433">name  VARCHAR(100)</text>
+<text x="40" y="242" font-size="12.5" fill="#1d2433">email  VARCHAR(150)  UNIQUE</text>
+<text x="40" y="260" font-size="12.5" fill="#1d2433">password_hash  (BCrypt)</text>
+<text x="40" y="278" font-size="12.5" fill="#1d2433">created_at  TIMESTAMP</text>
+<rect x="360" y="160" width="230" height="136" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<rect x="360" y="160" width="230" height="28" rx="8" fill="#1d2433"/>
+<rect x="360" y="180" width="230" height="8" fill="#1d2433"/>
+<text x="475.0" y="179" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">subjects</text>
+<text x="370" y="206" font-size="12.5" fill="#1d2433">id  BIGINT  PK</text>
+<text x="370" y="224" font-size="12.5" fill="#1d2433">user_id  FK -&gt; users.id</text>
+<text x="370" y="242" font-size="12.5" fill="#1d2433">name  VARCHAR(120)</text>
+<text x="370" y="260" font-size="12.5" fill="#1d2433">exam_date  DATE</text>
+<text x="370" y="278" font-size="12.5" fill="#1d2433">created_at  TIMESTAMP</text>
+<rect x="700" y="60" width="270" height="172" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<rect x="700" y="60" width="270" height="28" rx="8" fill="#1d2433"/>
+<rect x="700" y="80" width="270" height="8" fill="#1d2433"/>
+<text x="835.0" y="79" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">documents</text>
+<text x="710" y="106" font-size="12.5" fill="#1d2433">id  BIGINT  PK</text>
+<text x="710" y="124" font-size="12.5" fill="#1d2433">subject_id  FK -&gt; subjects.id</text>
+<text x="710" y="142" font-size="12.5" fill="#1d2433">original_file_name</text>
+<text x="710" y="160" font-size="12.5" fill="#1d2433">stored_file_name  UNIQUE</text>
+<text x="710" y="178" font-size="12.5" fill="#1d2433">page_count  INT</text>
+<text x="710" y="196" font-size="12.5" fill="#1d2433">size_bytes  BIGINT</text>
+<text x="710" y="214" font-size="12.5" fill="#1d2433">uploaded_at  TIMESTAMP</text>
+<rect x="700" y="300" width="270" height="118" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<rect x="700" y="300" width="270" height="28" rx="8" fill="#1d2433"/>
+<rect x="700" y="320" width="270" height="8" fill="#1d2433"/>
+<text x="835.0" y="319" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">study_logs</text>
+<text x="710" y="346" font-size="12.5" fill="#1d2433">id  BIGINT  PK</text>
+<text x="710" y="364" font-size="12.5" fill="#1d2433">subject_id  FK -&gt; subjects.id</text>
+<text x="710" y="382" font-size="12.5" fill="#1d2433">study_date  DATE</text>
+<text x="710" y="400" font-size="12.5" fill="#1d2433">pages_studied  INT</text>
+<rect x="30" y="440" width="940" height="56" rx="8" fill="#fffbe6" stroke="#b9a14a" stroke-width="1.6"/>
+<text x="500.0" y="465.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Rules</text>
+<text x="500.0" y="481.0" font-size="12" font-weight="normal" fill="#1d2433" text-anchor="middle">Deleting a subject deletes its documents and study logs. Daily goals are not stored; they are calculated from these tables each time.</text>
+<path d="M260,228 L360,228" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="310.0" y="222.0" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">1 owns N</text>
+<path d="M590,200 L645,200 L645,146 L700,146" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="645" y="176" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">1 has N</text>
+<path d="M590,260 L645,260 L645,359 L700,359" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="645" y="315" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">1 has N</text>
+</svg>

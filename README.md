@@ -35,5 +35,4 @@ Out of scope (later versions): AI-generated practice exams, mobile app,
 notifications, calendar integration, sharing plans, non-PDF file types.
 
 ## Current Status
-Week 2 - Requirements, scope, user stories and development plan completed.
-GitHub Issues created for requirements, database design, API design and project setup.
+Week 3 - Architecture and technical design: architecture, data model and upload sequence diagrams in docs/design.

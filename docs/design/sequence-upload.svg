@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1d2433">Figure 3.3 - Sequence: uploading a PDF to a subject (FR-03, FR-04)</text>
+<line x1="95" y1="104" x2="95" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="245" y1="104" x2="245" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="395" y1="104" x2="395" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="545" y1="104" x2="545" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="695" y1="104" x2="695" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="845" y1="104" x2="845" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="995" y1="104" x2="995" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="1145" y1="104" x2="1145" y2="660" stroke="#98a2b3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="25" y="60" width="140" height="44" rx="30" fill="#f2f2f2" stroke="#555555" stroke-width="1.6"/>
+<text x="95.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Student</text>
+<rect x="175" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="245.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">React app</text>
+<rect x="325" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="395.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">JwtAuthFilter</text>
+<rect x="475" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="545.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">SubjectController</text>
+<rect x="625" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="695.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">SubjectService</text>
+<rect x="775" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="845.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">PdfPageCounter</text>
+<rect x="925" y="60" width="140" height="44" rx="8" fill="#ffffff" stroke="#1d2433" stroke-width="1.6"/>
+<text x="995.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">FileStorageService</text>
+<rect x="1075" y="60" width="140" height="44" rx="8" fill="#e3f4ea" stroke="#1f8a4c" stroke-width="1.6"/>
+<text x="1145.0" y="87.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">MySQL</text>
+<rect x="640" y="680" width="570" height="64" rx="8" fill="#fffbe6" stroke="#b9a14a" stroke-width="1.6"/>
+<text x="925.0" y="709.0" font-size="14" font-weight="bold" fill="#1d2433" text-anchor="middle">Error path (not a PDF, empty, or password-protected)</text>
+<text x="925.0" y="725.0" font-size="12" font-weight="normal" fill="#1d2433" text-anchor="middle">SubjectService throws ApiException -&gt; 400 with a clear message; nothing is stored</text>
+<path d="M95,150 L245,150" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="170.0" y="142" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. choose PDF, click Upload</text>
+<path d="M245,194 L395,194" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="320.0" y="172" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. POST /api/subjects/7/documents</text>
+<text x="320.0" y="186" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">(multipart file + Bearer JWT)</text>
+<path d="M395,238 L545,238" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="470.0" y="230" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. request + user id</text>
+<path d="M545,282 L695,282" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="620.0" y="274" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">4. uploadDocument(userId, 7, file)</text>
+<path d="M695,326 L1145,326" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="920.0" y="318" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">5. find subject 7 owned by this user</text>
+<path d="M695,370 L845,370" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="770.0" y="362" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">6. countPages(bytes)</text>
+<path d="M845,414 L695,414" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="770.0" y="406" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">7. 42 pages</text>
+<path d="M695,458 L995,458" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="845.0" y="450" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">8. store(bytes)</text>
+<path d="M995,502 L695,502" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="845.0" y="494" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">9. stored file name</text>
+<path d="M695,546 L1145,546" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="920.0" y="538" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">10. INSERT document (page_count = 42)</text>
+<path d="M545,590 L245,590" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="395.0" y="582" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">11. 201 Created {pageCount: 42}</text>
+<path d="M245,634 L95,634" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="170.0" y="612" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">12. page shows new total</text>
+<text x="170.0" y="626" font-size="11.5" fill="#344054" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">and recalculated daily goal</text>
+</svg>
