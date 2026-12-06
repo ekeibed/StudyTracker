@@ -1,8 +1,10 @@
 name: CI
 
-# Runs on every push:
-#  1. backend - compiles the Spring Boot API
-#  2. api     - starts MySQL + the backend and runs the API smoke test (prototype evidence)
+# Runs on every push and pull request:
+#  1. backend  - compiles the Spring Boot API and runs the JUnit tests
+#  2. frontend - builds the React app
+#  3. system   - starts MySQL + backend + frontend and runs the browser system test,
+#                saving screenshots and API responses as evidence
 on:
   push:
   pull_request:
@@ -21,16 +23,37 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build
+      - name: Build and run unit + API tests
         run: mvn -B verify
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: backend/target/surefire-reports/
       - name: Upload backend jar
         uses: actions/upload-artifact@v4
         with:
           name: backend-jar
           path: backend/target/studytracker-backend-*.jar
 
-  api:
-    needs: backend
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  system:
+    needs: [backend, frontend]
     runs-on: ubuntu-latest
     services:
       mysql:
@@ -51,6 +74,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - uses: actions/download-artifact@v4
         with:
           name: backend-jar
@@ -69,13 +95,27 @@ jobs:
           cat backend.log; exit 1
       - name: Run API smoke test
         run: |
-          mkdir -p evidence
-          ./e2e/api-smoke.sh http://localhost:8080 | tee evidence/api-smoke.txt
+          mkdir -p evidence/system-test
+          ./e2e/api-smoke.sh http://localhost:8080 | tee evidence/system-test/api-smoke.txt
+      - name: Build and start frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          nohup npx vite preview --port 4173 --strictPort > ../frontend.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173 > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Run browser system test
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          BASE_URL=http://localhost:4173 node system-test.mjs
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: api-smoke-evidence
+          name: system-test-evidence
           path: |
-            evidence/
+            evidence/system-test/
             backend.log

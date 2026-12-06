@@ -1,0 +1,11 @@
+{
+  "name": "studytracker-e2e",
+  "private": true,
+  "type": "module",
+  "description": "System test: drives the real app in a browser and saves screenshots as evidence",
+  "scripts": { "test": "node system-test.mjs" },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.48.2"
+  }
+}
