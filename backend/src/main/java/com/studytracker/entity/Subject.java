@@ -30,6 +30,10 @@ public class Subject {
     @OrderBy("uploadedAt ASC")
     private List<StudyDocument> documents = new ArrayList<>();
 
+    @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("studyDate DESC, id DESC")
+    private List<StudyLog> logs = new ArrayList<>();
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
@@ -49,5 +53,6 @@ public class Subject {
     public void setExamDate(LocalDate examDate) { this.examDate = examDate; }
     public User getOwner() { return owner; }
     public List<StudyDocument> getDocuments() { return documents; }
+    public List<StudyLog> getLogs() { return logs; }
     public Instant getCreatedAt() { return createdAt; }
 }

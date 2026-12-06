@@ -22,7 +22,7 @@ public class SubjectController {
         this.subjectService = subjectService;
     }
 
-    /** All subjects of the logged-in student, nearest exam first. */
+    /** Dashboard data: every subject with its progress and today's goal (FR-06). */
     @GetMapping
     public List<SubjectSummary> list(@AuthenticationPrincipal Long userId) {
         return subjectService.listSubjects(userId);
@@ -65,5 +65,19 @@ public class SubjectController {
     public void deleteDocument(@AuthenticationPrincipal Long userId, @PathVariable Long id,
                                @PathVariable Long documentId) {
         subjectService.deleteDocument(userId, id, documentId);
+    }
+
+    /** Record pages studied; the goal is recalculated in the response (FR-05). */
+    @PostMapping("/{id}/logs")
+    @ResponseStatus(HttpStatus.CREATED)
+    public SubjectDetail addLog(@AuthenticationPrincipal Long userId, @PathVariable Long id,
+                                @Valid @RequestBody StudyLogRequest request) {
+        return subjectService.addLog(userId, id, request);
+    }
+
+    @DeleteMapping("/{id}/logs/{logId}")
+    public SubjectDetail deleteLog(@AuthenticationPrincipal Long userId, @PathVariable Long id,
+                                   @PathVariable Long logId) {
+        return subjectService.deleteLog(userId, id, logId);
     }
 }
