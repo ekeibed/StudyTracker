@@ -35,4 +35,4 @@ Out of scope (later versions): AI-generated practice exams, mobile app,
 notifications, calendar integration, sharing plans, non-PDF file types.
 
 ## Current Status
-Week 3 - Architecture and technical design: architecture, data model and upload sequence diagrams in docs/design.
+Week 3 - Architecture and technical design completed: diagrams, component interfaces, REST API specification and design decisions (docs/design). Next: Week 4 first working prototype.
