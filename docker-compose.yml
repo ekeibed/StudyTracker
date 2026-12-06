@@ -1,0 +1,19 @@
+# Development database for StudyTracker.
+# Start it with:  docker compose up -d
+# The backend's default settings (application.properties) connect to this database.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: studytracker-mysql
+    environment:
+      MYSQL_DATABASE: studytracker
+      MYSQL_USER: studytracker
+      MYSQL_PASSWORD: studytracker
+      MYSQL_ROOT_PASSWORD: change-me-root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
