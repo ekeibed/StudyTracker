@@ -5,6 +5,8 @@ name: CI
 #  2. frontend - builds the React app
 #  3. system   - starts MySQL + backend + frontend and runs the browser system test,
 #                saving screenshots and API responses as evidence
+#  4. reproducibility - clones the repository into an empty folder, follows the README
+#                (docker compose), runs the main use case and the tests (Week 7 R01-R06)
 on:
   push:
   pull_request:
@@ -119,3 +121,25 @@ jobs:
           path: |
             evidence/system-test/
             backend.log
+
+  reproducibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci-scripts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fresh clone, install, start, use and test
+        run: |
+          ./ci-scripts/e2e/reproducibility-check.sh \
+            "${{ github.server_url }}/${{ github.repository }}.git" "${{ github.sha }}" \
+            "$GITHUB_WORKSPACE/evidence/reproducibility"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reproducibility-evidence
+          path: evidence/reproducibility/
