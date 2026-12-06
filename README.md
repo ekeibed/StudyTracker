@@ -35,4 +35,4 @@ Out of scope (later versions): AI-generated practice exams, mobile app,
 notifications, calendar integration, sharing plans, non-PDF file types.
 
 ## Current Status
-Week 4 - First working prototype: registration/login, subjects with exam dates and PDF upload with automatic page counting (REST API). API smoke test runs on GitHub Actions. Next: Week 5 daily goal, progress and frontend.
+Week 5 - Core functionality: daily goal, progress records, dashboard and React frontend connected to the API. Next: Week 6 testing and validation.

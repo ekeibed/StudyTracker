@@ -51,3 +51,7 @@ Each record states the issue, the option selected, the main alternative, the rea
 | Alternative | Store the PDF bytes in a MySQL BLOB column. |
 | Reason / trade-off | Keeps the database small and backups fast. Trade-off: the folder must be backed up together with the database, and deleting a subject must also delete its files (handled in `SubjectService.deleteSubject`). |
 | Reference | https://docs.spring.io/spring-boot/reference/web/servlet.html (multipart file upload) |
+
+## Design change made during implementation (Week 5)
+
+**Today's goal is fixed at the start of the day.** The Week 2 rule was "remaining pages ÷ remaining days". Applied literally, logging 12 pages in the morning would immediately lower the same day's goal (108 ÷ 10 = 11), which is confusing. The implemented rule computes today's goal from the pages left *before today* and shows separately how many pages are still to do today. The US-03 examples (12 pages; then 13 after only 6 pages on day 1) still hold.
